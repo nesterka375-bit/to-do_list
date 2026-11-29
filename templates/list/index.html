@@ -1,5 +1,59 @@
 {% extends "base.html" %}
 
+{% block title %}TODO list{% endblock %}
+
 {% block content %}
-    <h1>Tasks</h1>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-6 fw-normal mb-0">TODO list</h1>
+        <a href="#" class="btn btn-primary">Add task</a>
+    </div>
+
+    {% for task in task_list %}
+        <div class="border-bottom py-3 d-flex justify-content-between align-items-start">
+            <div>
+                <h5 class="mb-2 fw-bold">
+                    {{ task.content }}
+                    {% if task.is_complete %}
+                        <span class="text-success">Done</span>
+                    {% else %}
+                        <span class="text-danger">Not done</span>
+                    {% endif %}
+                </h5>
+
+                <p class="small text-body mb-2">
+                    Created: {{ task.datetime }}
+                    {% if task.deadline %}
+                        <span class="small text-danger ms-1">Deadline: {{ task.deadline }}</span>
+                    {% endif %}
+                </p>
+
+                <p class="text-muted mb-0">
+                    Tags:
+                    {% for tag in task.tags.all %}
+                        {{ tag.name }}
+                    {% empty %}
+                        None
+                    {% endfor %}
+                    <a href="#" class="text-decoration-none ms-1">Update</a>
+                    <a href="#" class="text-decoration-none ms-1">Delete</a>
+                </p>
+            </div>
+
+            <div>
+                {% if task.is_complete %}
+                    <form method="post" action="#">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-secondary">Undo</button>
+                    </form>
+                {% else %}
+                    <form method="post" action="#">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-success">Complete</button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+    {% empty %}
+        <p class="text-muted">No tasks yet.</p>
+    {% endfor %}
 {% endblock %}
