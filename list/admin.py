@@ -1,3 +1,6 @@
 from django.contrib import admin
 
-# Register your models here.
+from list.models import Tag, Task
+
+admin.site.register(Task)
+admin.site.register(Tag)
