@@ -6,6 +6,7 @@ from django.views import generic
 from list.forms import TaskForm, TagForm
 from list.models import Task, Tag
 
+
 def index(request: HttpRequest) -> HttpResponse:
     tasks = Task.objects.prefetch_related("tags").all()
     return render(request, "list/index.html", {"task_list": tasks})
@@ -54,6 +55,7 @@ class TagDeleteView(generic.DeleteView):
     model = Tag
     template_name = "list/tag_confirm_delete.html"
     success_url = reverse_lazy("list:tags")
+
 
 def change_complete_button(request: HttpRequest, pk: int) -> HttpResponse:
     task = get_object_or_404(Task, pk=pk)

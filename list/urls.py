@@ -22,6 +22,14 @@ urlpatterns = [
     path("tags/", TagsListView.as_view(), name="tags"),
     path("tags/create/", TagCreateView.as_view(), name="tag_form"),
     path("tags/<int:pk>/update/", TagUpdateView.as_view(), name="tag_form"),
-    path("tags/<int:pk>/delete/", TagDeleteView.as_view(), name="tag_confirm_delete"),
-    path("<int:pk>/change/", change_complete_button, name="change_complete_button")
+    path(
+        "tags/<int:pk>/delete/",
+        TagDeleteView.as_view(),
+        name="tag_confirm_delete"
+    ),
+    path(
+        "<int:pk>/change/",
+        change_complete_button,
+        name="change_complete_button"
+    )
 ]
