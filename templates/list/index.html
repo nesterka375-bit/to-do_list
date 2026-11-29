@@ -41,16 +41,14 @@
 
             <div>
                 {% if task.is_complete %}
-                    <form method="post" action="#">
+                    <form method="post" action="{% url 'list:change_complete_button' task.pk %}">
                         {% csrf_token %}
                         <button type="submit" class="btn btn-secondary">Undo</button>
                     </form>
                 {% else %}
-                    <form method="post" action="#">
+                    <form method="post" action="{% url 'list:change_complete_button' task.pk %}">
                         {% csrf_token %}
-                        <button type="submit" class="btn btn-success" action="">
-                            Complete
-                        </button>
+                        <button type="submit" class="btn btn-success">Complete</button>
                     </form>
                 {% endif %}
             </div>

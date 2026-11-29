@@ -2,6 +2,7 @@ from django.urls import path
 
 from list.views import (
     index,
+    change_complete_button,
     TaskCreateView,
     TaskUpdateView,
     TaskDeleteView,
@@ -22,4 +23,5 @@ urlpatterns = [
     path("tags/create/", TagCreateView.as_view(), name="tag_form"),
     path("tags/<int:pk>/update/", TagUpdateView.as_view(), name="tag_form"),
     path("tags/<int:pk>/delete/", TagDeleteView.as_view(), name="tag_confirm_delete"),
+    path("<int:pk>/change/", change_complete_button, name="change_complete_button")
 ]

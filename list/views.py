@@ -1,6 +1,6 @@
 from django.http import HttpRequest, HttpResponse
-from django.shortcuts import render
-from django.urls import reverse, reverse_lazy
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse_lazy
 from django.views import generic
 
 from list.forms import TaskForm, TagForm
@@ -54,3 +54,9 @@ class TagDeleteView(generic.DeleteView):
     model = Tag
     template_name = "list/tag_confirm_delete.html"
     success_url = reverse_lazy("list:tags")
+
+def change_complete_button(request: HttpRequest, pk: int) -> HttpResponse:
+    task = get_object_or_404(Task, pk=pk)
+    task.is_complete = not task.is_complete
+    task.save(update_fields=["is_complete"])
+    return redirect("list:index")
