@@ -1,6 +1,6 @@
 from django import forms
 
-from list.models import Task
+from list.models import Task, Tag
 
 
 class TaskForm(forms.ModelForm):
@@ -9,7 +9,6 @@ class TaskForm(forms.ModelForm):
         model = Task
         fields = (
             "content",
-            "datetime",
             "deadline",
             "is_complete",
             "tags"
@@ -23,8 +22,8 @@ class TaskForm(forms.ModelForm):
             ),
             "deadline": forms.DateTimeInput(
                 attrs={
+                    "type": "datetime-local",
                     "class": "form-control",
-                    "placeholder": "Enter date & time deadline",
                 }
             ),
             "is_complete": forms.CheckboxInput(
@@ -36,5 +35,20 @@ class TaskForm(forms.ModelForm):
                 attrs={
                     "class": "form-select",
                     "size": 8}
+            ),
+        }
+
+
+class TagForm(forms.ModelForm):
+
+    class Meta:
+        model = Tag
+        fields = ("name",)
+        widgets = {
+            "content": forms.TextInput(
+                attrs={
+                    "class": "form-control",
+                    "placeholder": "Enter tag's name"
+                }
             ),
         }
