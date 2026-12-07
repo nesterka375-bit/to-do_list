@@ -45,7 +45,7 @@ class TagForm(forms.ModelForm):
         model = Tag
         fields = ("name",)
         widgets = {
-            "content": forms.TextInput(
+            "name": forms.TextInput(
                 attrs={
                     "class": "form-control",
                     "placeholder": "Enter tag's name"
